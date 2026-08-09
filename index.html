@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Srishti ji</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+    <style>
+        /* ==========================================================================
+           BASE & VARIABLES
+           ========================================================================== */
+        :root {
+            --color-bg-entrance: #f4ede4;
+            --color-bg-wall: #f4ede4;
+            --color-text: #36332e;
+            --color-paper: #fcfbf9;
+            --shadow-paper: 0 12px 30px -10px rgba(70, 60, 50, 0.15), 0 4px 10px rgba(70, 60, 50, 0.05);
+            --shadow-paper-hover: 0 20px 40px -10px rgba(70, 60, 50, 0.2), 0 8px 15px rgba(70, 60, 50, 0.08);
+            --transition-slow: 1.2s cubic-bezier(0.25, 1, 0.3, 1);
+            --transition-medium: 0.8s cubic-bezier(0.25, 1, 0.3, 1);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            :root {
+                --transition-slow: 0.1s linear;
+                --transition-medium: 0.1s linear;
+            }
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body, html {
+            width: 100%;
+            height: 100%;
+            font-family: 'Lora', serif;
+            background-color: var(--color-bg-wall);
+            color: var(--color-text);
+            overflow-x: hidden;
+            overscroll-behavior-y: none;
+        }
+
+        /* ==========================================================================
+           ENTRANCE (STAGE 1)
+           ========================================================================== */
+        #entrance {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, #fbf7f2 0%, var(--color-bg-entrance) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            transition: opacity var(--transition-slow), transform var(--transition-slow);
+        }
+
+        #entrance.hidden {
+            opacity: 0;
+            pointer-events: none;
+            transform: scale(1.02);
+        }
+
+        #enter-btn {
+            background: none;
+            border: none;
+            font-family: inherit;
+            font-size: 0.75rem;
+            letter-spacing: 0.3em;
+            color: var(--color-text);
+            opacity: 0.6;
+            cursor: pointer;
+            padding: 20px 40px;
+            text-transform: uppercase;
+            transition: opacity 0.4s ease;
+            outline: none;
+        }
+
+        #enter-btn:hover, #enter-btn:focus-visible {
+            opacity: 1;
+        }
+
+        /* ==========================================================================
+           WALL & ATMOSPHERE (STAGE 2)
+           ========================================================================== */
+        #wall {
+            position: relative;
+            min-height: 100vh;
+            opacity: 0;
+            transform: scale(0.98);
+            transition: opacity var(--transition-slow), transform var(--transition-slow);
+            padding: 15vh 0 20vh 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: radial-gradient(circle at top center, #fdfbfa 0%, #f4ede4 100%);
+        }
+
+        #wall.visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .dedication {
+            text-align: center;
+            font-size: 1.1rem;
+            line-height: 2;
+            max-width: 600px;
+            padding: 0 30px;
+            margin-bottom: 15vh;
+            color: #4a453f;
+            opacity: 0.9;
+        }
+
+        /* ==========================================================================
+           PAGES ARRANGEMENT
+           ========================================================================== */
+        #pages-container {
+            position: relative;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            max-width: 1100px;
+            width: 100%;
+            gap: 10vw;
+            padding: 0 20px;
+        }
+
+        .page-wrapper {
+            position: relative;
+            cursor: pointer;
+            outline: none;
+            -webkit-tap-highlight-color: transparent;
+            /* Base responsive dimensions for the physical page */
+            width: 260px;
+            height: 340px;
+            margin-bottom: 40px;
+            transition: transform 0.5s ease;
+        }
+
+        /* Organic layout specific adjustments */
+        @media (min-width: 768px) {
+            #pages-container { gap: 40px; padding: 0 40px; }
+            .page-wrapper { width: 300px; height: 390px; margin-bottom: 80px; }
+            /* Desktop intentional staggered offsets */
+            .page-wrapper:nth-child(odd) { transform: translateY(40px); }
+            .page-wrapper:nth-child(even) { transform: translateY(-20px); }
+        }
+
+        @media (min-width: 1024px) {
+            .page-wrapper { width: 340px; height: 440px; }
+        }
+
+        /* The physical paper element */
+        .page-element {
+            width: 100%;
+            height: 100%;
+            background-color: var(--color-paper);
+            box-shadow: var(--shadow-paper);
+            border-radius: 2px;
+            transition: box-shadow 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .page-wrapper:hover .page-element,
+        .page-wrapper:focus-visible .page-element {
+            box-shadow: var(--shadow-paper-hover);
+        }
+
+        /* Subtle paper texture/lighting placeholder */
+        .placeholder-content {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(255,255,255,0.8) 0%, rgba(240,235,225,0.3) 100%);
+            position: absolute;
+            top: 0;
+            left: 0;
+            border: 1px solid rgba(0,0,0,0.02);
+        }
+
+        .real-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            pointer-events: none;
+        }
+
+        /* ==========================================================================
+           INTERACTION & ENLARGEMENT
+           ========================================================================== */
+        #focus-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(235, 228, 218, 0.85);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            opacity: 0;
+            pointer-events: none;
+            z-index: 500;
+            transition: opacity var(--transition-medium);
+        }
+
+        #focus-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+            cursor: zoom-out;
+        }
+
+        /* The cloned page that moves to the center */
+        .page-clone {
+            position: fixed;
+            z-index: 600;
+            background-color: var(--color-paper);
+            box-shadow: 0 30px 60px -15px rgba(50, 40, 30, 0.25);
+            border-radius: 2px;
+            transform-origin: center center;
+            will-change: transform, top, left, width, height;
+            transition: all var(--transition-medium);
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .page-clone .placeholder-content {
+            background: linear-gradient(135deg, rgba(255,255,255,0.8) 0%, rgba(240,235,225,0.3) 100%);
+            border: 1px solid rgba(0,0,0,0.02);
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- STAGE 1: ENTRANCE -->
+    <div id="entrance">
+        <button id="enter-btn" aria-label="Enter experience">Enter</button>
+    </div>
+
+    <!-- STAGE 2: THE WALL -->
+    <div id="wall">
+        <div class="dedication">
+            For My Srishti ji,<br><br>
+            these are just eight of the hundred little things about you that made me fall for you.( wishing ki aap jaldi healthy hojao~) 
+        </div>
+        
+        <div id="pages-container">
+            <!-- Pages injected via JS -->
+        </div>
+    </div>
+
+    <!-- AMBIENT OVERLAY FOR FOCUS STATE -->
+    <div id="focus-overlay" aria-hidden="true"></div>
+
+    <!-- AUDIO SOURCE -->
+    <audio id="bg-audio" loop preload="auto"></audio>
+
+    <script>
+        /* ==========================================================================
+           1. CENTRALIZED CONFIGURATION (UPDATED WITH DIRECT LINKS & NEW MUSIC)
+           ========================================================================== */
+        const CONFIG = {
+            images: [
+                { id: 1, url: "https://i.ibb.co/8LztJYx0/IMG-20260808-233102-2.jpg" },
+                { id: 2, url: "https://i.ibb.co/cX2Hr3nC/IMG-20260808-233117-2.jpg" },
+                { id: 3, url: "https://i.ibb.co/VWSwRfQ6/IMG-20260808-233121-2.jpg" },
+                { id: 4, url: "https://i.ibb.co/v61CVKz6/IMG-20260808-233113-2.jpg" },
+                { id: 5, url: "https://i.ibb.co/1fHT6rhY/IMG-20260808-233108-2.jpg" },
+                { id: 6, url: "https://i.ibb.co/23pq9rfk/IMG-20260808-233056-2.jpg" },
+                { id: 7, url: "https://i.ibb.co/KBNmHrh/IMG-20260808-233012-2.jpg" },
+                { id: 8, url: "https://i.ibb.co/V8ZHkJZ/IMG-20260808-233046.jpg" }
+            ],
+            backgroundMusic: "https://files.catbox.moe/sioof3.mp3" 
+        };
+
+        /* ==========================================================================
+           2. ORGANIC ARRANGEMENT DATA
+           ========================================================================== */
+        // These settings give each page a handmade, physically placed feel.
+        const organicStyles = [
+            { rotate: -2, offsetX: -2, offsetY: 3 },
+            { rotate: 1.5, offsetX: 3, offsetY: -2 },
+            { rotate: -1, offsetX: -1, offsetY: 1 },
+            { rotate: 2.5, offsetX: 4, offsetY: 4 },
+            { rotate: -3, offsetX: -3, offsetY: -3 },
+            { rotate: 1, offsetX: 2, offsetY: 2 },
+            { rotate: 3, offsetX: 1, offsetY: -4 },
+            { rotate: -1.5, offsetX: -4, offsetY: 1 }
+        ];
+
+        /* ==========================================================================
+           3. DOM ELEMENTS & STATE
+           ========================================================================== */
+        const entrance = document.getElementById('entrance');
+        const enterBtn = document.getElementById('enter-btn');
+        const wall = document.getElementById('wall');
+        const pagesContainer = document.getElementById('pages-container');
+        const focusOverlay = document.getElementById('focus-overlay');
+        const bgAudio = document.getElementById('bg-audio');
+        
+        let activeOriginalPage = null;
+        let clonedPage = null;
+        let isAnimating = false;
+
+        /* ==========================================================================
+           4. INITIALIZATION & GENERATION
+           ========================================================================== */
+        function init() {
+            // Generate the 8 pages
+            CONFIG.images.forEach((imgData, index) => {
+                const styleData = organicStyles[index % organicStyles.length];
+                
+                // Create accessible wrapper
+                const wrapper = document.createElement('div');
+                wrapper.className = 'page-wrapper';
+                wrapper.tabIndex = 0;
+                wrapper.setAttribute('role', 'button');
+                wrapper.setAttribute('aria-label', `View handwritten page ${index + 1}`);
+                
+                // Apply organic positioning
+                const isMobile = window.innerWidth < 768;
+                const multiplier = isMobile ? 0.5 : 1; 
+                
+                // Set the physical rotation and slight offset
+                wrapper.style.transform = `rotate(${styleData.rotate}deg) translate(${styleData.offsetX * multiplier}vw, ${styleData.offsetY * multiplier}vh)`;
+                
+                // Store rotation for smooth cloning later
+                wrapper.dataset.rotate = styleData.rotate;
+
+                // Create the physical paper element
+                const element = document.createElement('div');
+                element.className = 'page-element';
+
+                if (imgData.url) {
+                    const img = document.createElement('img');
+                    img.src = imgData.url;
+                    img.className = 'real-image';
+                    img.alt = `Handwritten page ${index + 1}`;
+                    
+                    // Graceful fallback: If the provided URL is a viewer page or fails to load,
+                    // silently fall back to the dreamy placeholder so the wall isn't broken.
+                    img.onerror = () => {
+                        img.style.display = 'none';
+                        const placeholder = document.createElement('div');
+                        placeholder.className = 'placeholder-content';
+                        element.appendChild(placeholder);
+                    };
+                    
+                    element.appendChild(img);
+                } else {
+                    const placeholder = document.createElement('div');
+                    placeholder.className = 'placeholder-content';
+                    element.appendChild(placeholder);
+                }
+
+                wrapper.appendChild(element);
+                pagesContainer.appendChild(wrapper);
+
+                // Event Listeners for Interaction
+                wrapper.addEventListener('click', () => openPage(wrapper, element));
+                wrapper.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        openPage(wrapper, element);
+                    }
+                });
+            });
+
+            // Set up background music
+            if (CONFIG.backgroundMusic) {
+                bgAudio.src = CONFIG.backgroundMusic;
+                bgAudio.volume = 0.5; // Soft ambient volume
+            }
+        }
+
+        /* ==========================================================================
+           5. INTERACTIONS
+           ========================================================================== */
+        
+        // Enter the experience
+        enterBtn.addEventListener('click', () => {
+            entrance.classList.add('hidden');
+            setTimeout(() => {
+                wall.classList.add('visible');
+                // Play music naturally upon first user interaction
+                if (CONFIG.backgroundMusic) {
+                    bgAudio.play().catch(() => {
+                        // Handle auto-play restrictions silently
+                    });
+                }
+            }, 800); // Wait for entrance fade out
+        });
+
+        // Open a page (Smooth "Come Forward" Animation)
+        function openPage(wrapper, element) {
+            if (isAnimating || activeOriginalPage) return;
+            isAnimating = true;
+            activeOriginalPage = wrapper;
+
+            const rect = element.getBoundingClientRect();
+            const originalRotation = wrapper.dataset.rotate;
+
+            // Create a clone for the smooth transition
+            clonedPage = element.cloneNode(true);
+            clonedPage.className = 'page-clone';
+            
+            // Set initial position exactly matching the wall element
+            clonedPage.style.top = `${rect.top}px`;
+            clonedPage.style.left = `${rect.left}px`;
+            clonedPage.style.width = `${rect.width}px`;
+            clonedPage.style.height = `${rect.height}px`;
+            clonedPage.style.transform = `rotate(${originalRotation}deg)`;
+
+            document.body.appendChild(clonedPage);
+            
+            // Hide original visually but keep its space
+            element.style.visibility = 'hidden';
+            
+            // Activate background dim
+            focusOverlay.classList.add('active');
+
+            // Force reflow before applying center transform
+            clonedPage.getBoundingClientRect();
+
+            // Calculate center and scale
+            const viewportW = window.innerWidth;
+            const viewportH = window.innerHeight;
+            
+            // Target scale (85% of screen width/height, up to a sensible max)
+            const targetWidth = Math.min(viewportW * 0.9, 600); 
+            const targetHeight = targetWidth * (rect.height / rect.width);
+            
+            // Check if height exceeds viewport, if so, scale by height instead
+            let finalWidth = targetWidth;
+            let finalHeight = targetHeight;
+            if (targetHeight > viewportH * 0.9) {
+                finalHeight = viewportH * 0.9;
+                finalWidth = finalHeight * (rect.width / rect.height);
+            }
+
+            const transX = (viewportW / 2) - (rect.left + rect.width / 2);
+            const transY = (viewportH / 2) - (rect.top + rect.height / 2);
+            const scale = finalWidth / rect.width;
+
+            // Next frame: animate to center, remove rotation
+            requestAnimationFrame(() => {
+                clonedPage.style.transform = `translate(${transX}px, ${transY}px) scale(${scale}) rotate(0deg)`;
+                setTimeout(() => { isAnimating = false; }, 800); // Matches var(--transition-medium)
+            });
+        }
+
+        // Close the page (Return to wall)
+        function closePage() {
+            if (isAnimating || !activeOriginalPage || !clonedPage) return;
+            isAnimating = true;
+
+            const element = activeOriginalPage.querySelector('.page-element');
+            const rect = element.getBoundingClientRect(); // Get updated rect in case of scroll/resize
+            const originalRotation = activeOriginalPage.dataset.rotate;
+
+            focusOverlay.classList.remove('active');
+
+            // Animate clone back to original position and rotation
+            clonedPage.style.transform = `translate(0, 0) scale(1) rotate(${originalRotation}deg)`;
+            clonedPage.style.top = `${rect.top}px`;
+            clonedPage.style.left = `${rect.left}px`;
+
+            setTimeout(() => {
+                element.style.visibility = 'visible';
+                clonedPage.remove();
+                clonedPage = null;
+                activeOriginalPage.focus(); // Return focus for accessibility
+                activeOriginalPage = null;
+                isAnimating = false;
+            }, 800); // Matches var(--transition-medium)
+        }
+
+        // Close triggers
+        focusOverlay.addEventListener('click', closePage);
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closePage();
+        });
+
+        // Initialize App
+        window.addEventListener('DOMContentLoaded', init);
+
+    </script>
+</body>
+</html>
